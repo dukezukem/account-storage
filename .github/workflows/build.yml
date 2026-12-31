@@ -18,8 +18,8 @@ jobs:
           node-version: 22
       - name: Restore region data if needed
         run: |
-          if [ ! -f regions.js ] && [ -f regions.js.gz.b64 ]; then
-            base64 -d regions.js.gz.b64 | gunzip > regions.js
+          if [ ! -f regions.js ] && [ -f regions.part1 ] && [ -f regions.part2 ]; then
+            cat regions.part1 regions.part2 > regions.js
           fi
       - name: Check and build
         run: |
@@ -31,7 +31,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add regions.js Account-Storage.html Account-Storage.zip
-          if git diff --cached --quiet; then echo "No changes"; else git commit -m "Build Account-Storage.html and Account-Storage.zip"; git push; fi
+          if git diff --cached --quiet; then echo "No changes"; else git commit -m "Build regions.js, Account-Storage.html and Account-Storage.zip"; git push; fi
       - name: Publish zip as release asset
         env:
           GH_TOKEN: ${{ github.token }}
