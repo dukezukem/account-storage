@@ -1,0 +1,12 @@
+{
+  "name": "account-storage",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A local account notebook that saves as you type.",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "build": "node build.js",
+    "check": "node --check server.js && node --check regions.js && node --check app.js && node --check build.js"
+  }
+}
